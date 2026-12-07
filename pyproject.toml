@@ -50,8 +50,9 @@ mirror-emotions-eq-weather = "mirror_emotions_eq_weather.cli:main"
 mirror-emotions-eq-weather-mcp = "mirror_emotions_eq_weather.mcp_server:main"
 
 [project.urls]
-Homepage = "https://github.com/skupriienko/mirror-emotions-eq-weather"
-Repository = "https://github.com/skupriienko/mirror-emotions-eq-weather.git"
+Homepage = "https://skupriienko.github.io/"
+Repository = "https://github.com/skupriienko/mirror-emotions-eq-weather"
+Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
 Issues = "https://github.com/skupriienko/mirror-emotions-eq-weather/issues"
 
 [tool.setuptools.packages.find]
