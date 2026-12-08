@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from mirror_emotions_eq_weather import (
+from eqmirror import (
     analyze_emotional_weather,
     evaluate_nvc_session,
     measure_cat_accommodation,

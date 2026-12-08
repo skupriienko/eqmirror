@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 
-from mirror_emotions_eq_weather import (
+from eqmirror import (
     NVC_FEELINGS_DECK,
     NVC_NEEDS_DECK,
     WeatherAlert,

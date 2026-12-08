@@ -6,8 +6,8 @@ import io
 import json
 from pathlib import Path
 
-from mirror_emotions_eq_weather.cli import main as cli_main
-from mirror_emotions_eq_weather.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
+from eqmirror.cli import main as cli_main
+from eqmirror.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
 
 
 def test_cli_end_to_end(tmp_path: Path, capsys: object) -> None:

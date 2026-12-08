@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "mirror-emotions-eq-weather"
-version = "1.0.0"
-description = "Zero-dependency Mirror of Emotions NVC Card State Machine, Emotional Weather Station (Valence/Arousal & Barometric Stress Drop) & CAT Accommodation Meter"
+name = "eqmirror"
+version = "1.0.1"
+description = "De-escalate tense team handoffs and detect emotional overload early using Nonviolent Communication (NVC) stage validation, valence/arousal barometric weather alerts, and CAT accommodation scoring."
 readme = "README.md"
 authors = [
   { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -46,20 +46,20 @@ dev = [
 ]
 
 [project.scripts]
-mirror-emotions-eq-weather = "mirror_emotions_eq_weather.cli:main"
-mirror-emotions-eq-weather-mcp = "mirror_emotions_eq_weather.mcp_server:main"
+eqmirror = "eqmirror.cli:main"
+eqmirror-mcp = "eqmirror.mcp_server:main"
 
 [project.urls]
 Homepage = "https://skupriienko.github.io/"
-Repository = "https://github.com/skupriienko/mirror-emotions-eq-weather"
+Repository = "https://github.com/skupriienko/eqmirror"
 Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
-Issues = "https://github.com/skupriienko/mirror-emotions-eq-weather/issues"
+Issues = "https://github.com/skupriienko/eqmirror/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-mirror_emotions_eq_weather = ["py.typed"]
+eqmirror = ["py.typed"]
 
 [tool.pytest.ini_options]
 minversion = "8.0"
@@ -82,3 +82,7 @@ python_version = "3.11"
 strict = true
 warn_return_any = true
 warn_unused_configs = true
+
+[tool.mutmut]
+paths_to_mutate = ["src/eqmirror"]
+tests_dir = ["tests"]

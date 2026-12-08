@@ -1,6 +1,6 @@
 # Commercial License & Community Grant (`LICENSE-COMMERCIAL.md`)
 
-**Copyright (c) 2026 Serhii Kupriienko (`mirror-emotions-eq-weather`). All rights reserved.**
+**Copyright (c) 2026 Serhii Kupriienko (`eqmirror`). All rights reserved.**
 
 This repository operates under an **Open-Core Dual-Contour Model** combining an open-source core (**`MIT`**, [`LICENSE`](LICENSE)) with a commercial **Enterprise Team Climate & Coaching License** for organizations with >= 200 employees or managed HR/EQ analytics platforms.
 

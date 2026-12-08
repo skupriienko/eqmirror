@@ -1,67 +1,101 @@
-# Mirror Emotions & EQ Weather
+# eqmirror
 
-Nonviolent Communication (NVC) card state machine, Valence/Arousal emotional weather station, and CAT accommodation meter.
+![Version](https://img.shields.io/badge/version-1.0.1-blue.svg) [![CI](https://github.com/skupriienko/eqmirror/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/eqmirror/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)
 
-[![CI](https://github.com/skupriienko/mirror-emotions-eq-weather/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/mirror-emotions-eq-weather/actions/workflows/ci.yml) [![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/) [![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-2ea44f.svg)](pyproject.toml) [![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-6f42c1.svg)](https://modelcontextprotocol.io/) [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-ff69b4.svg)](https://skupriienko.github.io/#ai-lab)
-
-## Why It Exists & First-Principles Architecture
-
-Engineering postmortems, team retrospectives, and conflict mediation fail when observations are conflated with evaluations. `mirror-emotions-eq-weather` provides a deterministic 4-stage NVC state machine (Observation -> Feeling -> Need -> Request), a barometric emotional weather model tracking Valence/Arousal stress drops, and a Communication Accommodation Theory (CAT) meter.
-
-| Module | Responsibility |
-| :--- | :--- |
-| `engine.py` | NVC card state machine, Valence/Arousal barometric analyzer, and CAT accommodation scorer |
-| `models.py` | Typed models (`NvcSessionResult`, `WeatherClimateResult`, `CatAccommodationResult`, `WeatherAlert`) |
-| `cli.py` | CLI with `nvc`, `weather`, `cat`, `selftest`, and `version` subcommands |
-| `mcp_server.py` | Stdio JSON-RPC 2.0 MCP server (`2026-07-28`) with 4 EQ/NVC tools |
-| `license_guard.py` | Open-core license guard |
+High-pressure incident handoffs and code reviews escalate into blame loops when emotional valence drops and phrasing diverges. `eqmirror` validates Nonviolent Communication (NVC) stage progression, monitors valence/arousal barometric weather alerts, and measures Communication Accommodation Theory (CAT) convergence.
 
 ## Installation
 
 ```bash
-pip install "git+https://github.com/skupriienko/mirror-emotions-eq-weather.git"
+pip install -e . --no-build-isolation --no-deps
 ```
 
-## CLI Quickstart
+## Verified Quickstart
 
-```bash
-python -m mirror_emotions_eq_weather.cli nvc --observation "Build failed twice" --feeling anxious --need clarity
-python -m mirror_emotions_eq_weather.cli weather samples.json --json
-python -m mirror_emotions_eq_weather.cli cat dialogue.json --json
-python -m mirror_emotions_eq_weather.cli selftest
-```
-
-## Python API Quickstart
+### Python API (`examples/quickstart.py`)
 
 ```python
-from mirror_emotions_eq_weather import (
-    NVC_FEELINGS_DECK,
-    NVC_NEEDS_DECK,
+"""Quickstart example for eqmirror."""
+from eqmirror import (
     analyze_emotional_weather,
+    evaluate_nvc_session,
+    measure_cat_accommodation,
 )
 
-climate = analyze_emotional_weather([{"valence": -0.4, "arousal": 0.8}])
-print(len(NVC_FEELINGS_DECK), len(NVC_NEEDS_DECK))
+
+def main() -> None:
+    nvc = evaluate_nvc_session(
+        player_count=2,
+        turns=[
+            {"speaker": "A", "stage": "observation", "text": "When the deploy failed at 5pm, I felt anxious."},
+            {"speaker": "B", "stage": "need", "text": "I need predictable handoffs before release."},
+        ],
+    )
+    assert nvc.turns_checked == 2
+
+    weather = analyze_emotional_weather([
+        {"valence": 0.4, "arousal": 0.3},
+        {"valence": -0.3, "arousal": 0.8},
+    ])
+    assert weather.samples_count == 2
+
+    cat = measure_cat_accommodation("Let us align on the rollback plan.", "Yes, let us align on the rollback steps.")
+    assert 0.0 <= cat.convergence_score <= 1.0
+    print("eqmirror quickstart passed:", weather.alert.value, cat.classification)
+
+
+if __name__ == "__main__":
+    main()
 ```
 
-## MCP Server Configuration
+Run the verified example:
 
-`mirror-emotions-eq-weather` ships a zero-dependency stdio JSON-RPC 2.0 MCP server (`2026-07-28`) exposing: `nvc_step_card_session`, `weather_analyze_climate`, `cat_measure_accommodation`, `mirror_list_nvc_cards`.
+```bash
+python examples/quickstart.py
+```
+
+### CLI
+
+```bash
+eqmirror --help
+```
+
+Available subcommands: `nvc`, `weather`, `cat`, `selftest`, `version`
+
+### MCP Server (Stdio JSON-RPC 2.0)
 
 ```json
 {
   "mcpServers": {
-    "mirror-emotions-eq-weather": {
-      "command": "mirror-emotions-eq-weather-mcp",
+    "eqmirror": {
+      "command": "eqmirror-mcp",
       "args": []
     }
   }
 }
 ```
 
+## Technical Architecture & Specialist Reference
+
+Full technical specification: [docs/spec.md](docs/spec.md)
+
+- `engine.py` — `evaluate_nvc_session`, `analyze_emotional_weather`, `measure_cat_accommodation`.
+- `models.py` — `NvcSessionResult`, `NvcStage`, `WeatherClimateResult`, `WeatherAlert`, `CatAccommodationResult`.
+
+### Verification
+
+```bash
+pytest -q
+```
+
+## When NOT to Use
+
+Do not use `eqmirror` for clinical therapy, crisis intervention, or automated HR disciplinary decisions.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/
+
 ## License
 
-Licensed under **MIT** (see [LICENSE](LICENSE)).
-
-- **Community Seed Tier:** Free for individuals, open-source projects, and organizations with `<200 employees` and `<$10M` annual revenue.
-- **Commercial & Enterprise SLA:** Organizations exceeding those thresholds or requiring priority support, custom integrations, or compliance SLAs should review [LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md).
+Licensed under **MIT**. See [LICENSE](LICENSE) for details.

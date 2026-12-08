@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from mirror_emotions_eq_weather import WeatherAlert, analyze_emotional_weather, evaluate_nvc_session
+from eqmirror import WeatherAlert, analyze_emotional_weather, evaluate_nvc_session
 
 
 def test_mutation_nvc_blame_trap_flips_valid_to_false() -> None:

@@ -1,4 +1,4 @@
-"""Dual-contour license guard for mirror-emotions-eq-weather (MIT / Commercial)."""
+"""Dual-contour license guard for eqmirror (MIT / Commercial)."""
 
 from __future__ import annotations
 

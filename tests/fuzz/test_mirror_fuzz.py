@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import random
 
-from mirror_emotions_eq_weather import analyze_emotional_weather, measure_cat_accommodation
-from mirror_emotions_eq_weather.mcp_server import MAX_MESSAGE_BYTES, handle_raw_line
+from eqmirror import analyze_emotional_weather, measure_cat_accommodation
+from eqmirror.mcp_server import MAX_MESSAGE_BYTES, handle_raw_line
 
 
 def test_fuzz_weather_and_cat_never_crash() -> None:

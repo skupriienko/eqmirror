@@ -1,4 +1,4 @@
-"""CLI entrypoint for mirror-emotions-eq-weather."""
+"""CLI entrypoint for eqmirror."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from .engine import analyze_emotional_weather, evaluate_nvc_session, measure_cat
 from .license_guard import check_license
 from .models import WeatherAlert
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 
 def _run_selftest() -> dict[str, Any]:
@@ -42,7 +42,7 @@ def _run_selftest() -> dict[str, Any]:
 def main(argv: list[str] | None = None) -> int:
     """Run the Mirror of Emotions & EQ Weather CLI."""
     parser = argparse.ArgumentParser(
-        prog="mirror-emotions-eq-weather",
+        prog="eqmirror",
         description="Mirror of Emotions NVC, Emotional Weather Station & CAT Accommodation",
     )
     sub = parser.add_subparsers(dest="command", required=True)
@@ -93,7 +93,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "version":
         lic = check_license()
-        payload = {"name": "mirror-emotions-eq-weather", "version": VERSION, "license": lic.to_dict()}
+        payload = {"name": "eqmirror", "version": VERSION, "license": lic.to_dict()}
         print(json.dumps(payload, indent=2))
         return 0
 

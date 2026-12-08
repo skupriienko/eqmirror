@@ -8,7 +8,7 @@
 
 ## Reporting a Vulnerability
 
-Please report security vulnerabilities privately via [GitHub Security Advisories](https://github.com/skupriienko/mirror-emotions-eq-weather/security/advisories/new).
+Please report security vulnerabilities privately via [GitHub Security Advisories](https://github.com/skupriienko/eqmirror/security/advisories/new).
 
 Do **not** open a public GitHub issue for security vulnerabilities.
 
