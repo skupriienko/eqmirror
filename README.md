@@ -16,6 +16,7 @@ pip install -e . --no-build-isolation --no-deps
 
 ```python
 """Quickstart example for eqmirror."""
+
 from eqmirror import (
     analyze_emotional_weather,
     evaluate_nvc_session,
@@ -33,10 +34,12 @@ def main() -> None:
     )
     assert nvc.turns_checked == 2
 
-    weather = analyze_emotional_weather([
-        {"valence": 0.4, "arousal": 0.3},
-        {"valence": -0.3, "arousal": 0.8},
-    ])
+    weather = analyze_emotional_weather(
+        [
+            {"valence": 0.4, "arousal": 0.3},
+            {"valence": -0.3, "arousal": 0.8},
+        ]
+    )
     assert weather.samples_count == 2
 
     cat = measure_cat_accommodation("Let us align on the rollback plan.", "Yes, let us align on the rollback steps.")

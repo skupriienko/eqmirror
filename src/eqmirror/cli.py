@@ -12,7 +12,7 @@ from .engine import analyze_emotional_weather, evaluate_nvc_session, measure_cat
 from .license_guard import check_license
 from .models import WeatherAlert
 
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 
 
 def _run_selftest() -> dict[str, Any]:

@@ -17,7 +17,7 @@ from .engine import (
 MCP_PROTOCOL_VERSION = "2026-07-28"
 MAX_MESSAGE_BYTES = 4 * 1024 * 1024  # 4 MiB stdio frame guard
 SERVER_NAME = "eqmirror"
-SERVER_VERSION = "1.0.1"
+SERVER_VERSION = "1.0.2"
 
 _TOOLS: list[dict[str, Any]] = [
     {
@@ -96,9 +96,7 @@ def _dispatch_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
         return _tool_text_result(measure_cat_accommodation(a, b).to_dict())
 
     if name == "mirror_list_nvc_cards":
-        return _tool_text_result(
-            {"feelings": list(NVC_FEELINGS_DECK), "needs": list(NVC_NEEDS_DECK)}
-        )
+        return _tool_text_result({"feelings": list(NVC_FEELINGS_DECK), "needs": list(NVC_NEEDS_DECK)})
 
     return _tool_text_result({"error": f"Unknown tool: {name}"}, is_error=True)
 

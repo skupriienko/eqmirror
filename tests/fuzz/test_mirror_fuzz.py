@@ -12,8 +12,7 @@ def test_fuzz_weather_and_cat_never_crash() -> None:
     rng = random.Random(46)  # noqa: S311
     for _ in range(50):
         readings = [
-            {"valence": rng.uniform(-1.0, 1.0), "arousal": rng.uniform(0.0, 1.0)}
-            for _ in range(rng.randint(1, 10))
+            {"valence": rng.uniform(-1.0, 1.0), "arousal": rng.uniform(0.0, 1.0)} for _ in range(rng.randint(1, 10))
         ]
         res = analyze_emotional_weather(readings)
         assert -1.0 <= res.mean_valence <= 1.0
