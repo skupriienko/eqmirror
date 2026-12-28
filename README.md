@@ -99,12 +99,13 @@ pytest -q
 
 ## Competitive Comparison Matrix
 
-| Capability | `eqmirror` | Chat Sentiment SaaS | Manual Retros |
-| :--- | :--- | :--- | :--- |
-| NVC stage progression check | Yes (deterministic) | No | Subjective |
-| Valence/arousal weather alerts | Yes | Coarser polarity | No |
-| CAT accommodation scoring | Yes | No | No |
-| Stdio MCP server | Yes (`eqmirror-mcp`) | No | No |
+| Capability | `eqmirror` | `Hume AI` | `GoEmotions` | `EmpatheticDialogues` | `Perspective API` |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| NVC stage progression check | Yes (`evaluate_nvc_session`) | No | No | Dialogue corpus only | Toxicity only |
+| Valence/arousal weather alerts | Yes (`analyze_emotional_weather`) | Multidimensional prosody/text | 27 emotion labels | Emotion-grounded turns | None |
+| CAT accommodation scoring | Yes (`measure_cat_accommodation`) | None | None | None | None |
+| Runtime dependencies | Zero (`stdlib` + MCP) | Cloud API SDK | PyTorch / Transformers | Dataset only | Cloud API |
+| Stdio MCP server | Yes (`eqmirror-mcp`) | None | None | None | None |
 
 See [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
