@@ -4,13 +4,19 @@
 
 High-pressure incident handoffs and code reviews escalate into blame loops when emotional valence drops and phrasing diverges. `eqmirror` validates Nonviolent Communication (NVC) stage progression, monitors valence/arousal barometric weather alerts, and measures Communication Accommodation Theory (CAT) convergence.
 
+## The Problem Blame Loops in High-Pressure Handoffs
+
+High-pressure incident handoffs and code reviews escalate into blame loops when emotional valence drops and phrasing diverges. `eqmirror` validates Nonviolent Communication (NVC) stage progression, monitors valence/arousal barometric weather alerts, and measures Communication Accommodation Theory (CAT) convergence.
+
 ## Installation
 
 ```bash
 pip install -e . --no-build-isolation --no-deps
 ```
 
-## Verified Quickstart
+## Quickstart
+
+Deterministic `eqmirror` workflows and examples for **Quickstart** are documented below.
 
 ### Python API (`examples/quickstart.py`)
 
@@ -90,6 +96,17 @@ Full technical specification: [docs/spec.md](docs/spec.md)
 ```bash
 pytest -q
 ```
+
+## Competitive Comparison Matrix
+
+| Capability | `eqmirror` | Chat Sentiment SaaS | Manual Retros |
+| :--- | :--- | :--- | :--- |
+| NVC stage progression check | Yes (deterministic) | No | Subjective |
+| Valence/arousal weather alerts | Yes | Coarser polarity | No |
+| CAT accommodation scoring | Yes | No | No |
+| Stdio MCP server | Yes (`eqmirror-mcp`) | No | No |
+
+See [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## When NOT to Use
 
